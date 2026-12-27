@@ -1138,14 +1138,17 @@ body[data-view="product-wish"] #wishScreen {
     top: 40%;
     left: 30%;
 }
+
 .callout-battery .callout-dot {
     top: 46px;
     left: 140px;
 }
+
 .callout-battery .callout-line {
     width: 150px;
     height: 60px;
 }
+
 .callout-battery .callout-label {
     top: -14px;
     left: -18px;
@@ -1155,14 +1158,17 @@ body[data-view="product-wish"] #wishScreen {
     top: 20%;
     left: 39%;
 }
+
 .callout-fork .callout-dot {
     top: 56px;
     left: 3px;
 }
+
 .callout-fork .callout-line {
     width: 120px;
     height: 70px;
 }
+
 .callout-fork .callout-label {
     top: -12px;
     left: 108px;
@@ -1172,14 +1178,17 @@ body[data-view="product-wish"] #wishScreen {
     bottom: 29%;
     left: 35%;
 }
+
 .callout-motor .callout-dot {
     top: 5px;
     left: 143px;
 }
+
 .callout-motor .callout-line {
     width: 160px;
     height: 65px;
 }
+
 .callout-motor .callout-label {
     bottom: -14px;
     left: -28px;
@@ -1189,15 +1198,16 @@ body[data-view="product-wish"] #wishScreen {
     top: 34%;
     right: -1%;
 }
+
 .callout-brake .callout-dot {
     top: 170px;
     left: -60px;
 }
 
-    .callout-brake .callout-line {
+.callout-brake .callout-line {
     width: 150px;
     height: 65px;
-    transform: translate(-60px, 165px); /* левее (-X), ниже (+Y) */
+    transform: translate(-60px, 165px);
 }
 
 .callout-brake .callout-label {
@@ -1205,55 +1215,50 @@ body[data-view="product-wish"] #wishScreen {
     right: -50px;
 }
 
-/* На средних экранах уводим байк ниже текста, чтобы не перекрывал RIDE THE FUTURE */
-@media (max-width: 1280px) {
+/* Средние экраны (десктоп/ноутбук): уменьшаем витрину без скрытия */
+@media (max-width: 1280px) and (min-width: 1025px) {
     .hero-showcase {
         width: clamp(360px, 44vw, 560px);
         right: 24px;
     }
 }
 
+/* Мобильные и планшеты: скрываем витрину и возвращаем текст на место */
 @media (max-width: 1024px) {
-    .hero {
-        flex-direction: column;
-        align-items: flex-start;
-        padding-bottom: 110px;
-    }
-
-    .hero-showcase {
-        position: relative;
-        right: auto;
-        top: auto;
-        transform: none;
-        width: min(92vw, 520px);
-        margin-top: 28px;
-    }
-
-    .hero-bike-img {
-        transform: none;
-    }
-}
-@media (max-width: 900px) {
     .hero {
         display: flex !important;
         flex-direction: column;
         justify-content: center;
         align-items: flex-start;
-        padding-bottom: 80px;
+        padding: 96px 24px 80px;
+        gap: 0;
         overflow-x: clip;
     }
 
     .hero-content {
+        position: relative;
+        inset: auto;
         width: 100%;
-        max-width: none;
-        transform: none !important;
+        max-width: 100%;
         margin: 0 !important;
+        padding: 0;
+        transform: none !important;
+        text-align: left;
     }
 
     .hero-showcase,
     .hero-showcase .hero-glow,
     .hero-showcase .hero-bike-img,
-    .hero-showcase .callout {
+    .hero-showcase .callout,
+    .hero-showcase .callout-dot,
+    .hero-showcase .callout-line,
+    .hero-showcase .callout-label {
         display: none !important;
+        visibility: hidden !important;
+        width: 0 !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        pointer-events: none !important;
     }
 }
