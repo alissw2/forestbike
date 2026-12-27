@@ -1233,3 +1233,27 @@ body[data-view="product-wish"] #wishScreen {
         transform: none;
     }
 }
+@media (max-width: 900px) {
+    .hero {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding-bottom: 80px;
+        overflow-x: clip;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: none;
+        transform: none !important;
+        margin: 0 !important;
+    }
+
+    .hero-showcase,
+    .hero-showcase .hero-glow,
+    .hero-showcase .hero-bike-img,
+    .hero-showcase .callout {
+        display: none !important;
+    }
+}
